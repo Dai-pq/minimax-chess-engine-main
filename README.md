@@ -16,11 +16,11 @@
 - **Tapered Evaluation**: Đánh giá nội suy mượt giữa Trung cuộc và Tàn cuộc (PST cho cả 6 loại quân bao gồm Vua trung cuộc vs tàn cuộc, cặp Tượng, cấu trúc tốt thông/chồng/cô lập, Xe cột mở, khiên tốt bảo vệ Vua).
 - **Opening Book** dựng sẵn ~30 biến khai cuộc kinh điển tra cứu O(1) theo Zobrist hash.
 
-### 3. Giao diện hiện đại không đơ UI (`ui/`)
+### 3. Giao diện Pro v3.0 không đơ UI (`ui/`)
 - **AI chạy đa luồng (`threading`)**: Giữ nguyên 60 FPS, không treo cửa sổ khi AI suy nghĩ ở độ sâu lớn.
 - **3 chế độ chơi**: Người vs AI (`PvAI`), Người vs Người (`PvP`), AI vs AI (`Demo`).
 - **4 chế độ đồng hồ**: `3+2 Blitz`, `5 phút`, `10 phút`, `Không giới hạn`.
-- **Tương tác trực quan**: Hỗ trợ cả **Click-to-Move** và **Kéo-thả (Drag & Drop)**, hộp thoại chọn quân phong cấp, xoay bàn cờ tự động/thủ công, thanh đánh giá thế cờ (**Evaluation Bar**), hiển thị quân đã ăn & chênh lệch điểm, **Gợi ý nước đi bằng mũi tên vàng (Hint)**, 3 chủ đề bàn cờ (**Classic / Slate / Emerald**), âm thanh tổng hợp và lịch sử nước đi cuộn chuột.
+- **Thiết kế chuẩn Lichess / Chess.com**: Hero Main Menu, Setup dạng thẻ với 5 ô xem trước chủ đề bàn cờ (**Classic / Emerald / Slate / Midnight / Walnut**), Player Bars tích hợp avatar + quân bị ăn tương phản cao + đồng hồ sáng theo lượt, thanh đánh giá mượt (**Smooth Eval Bar**), nhận diện tên khai cuộc (**Opening Badge**), mũi tên gợi ý chống răng cưa 2x (**Hint**), hộp thoại phong cấp 4 quân có bóng đổ, tua xem lại từng nước đi (`|< < > >|`), chế độ xem bàn cờ sau kết thúc, bảng xếp hạng huy chương Top 3 và 100% tiếng Việt chuẩn.
 
 ---
 
@@ -39,11 +39,12 @@ minimax-chess-engine-main/
 │   ├── evaluation.py            # Tapered Evaluation & Positional Heuristics
 │   ├── opening_book.py          # Sách khai cuộc Zobrist O(1)
 │   └── search.py                # Negamax, PVS, NMP, LMR, Quiescence, TT, ID
-├── ui/                          # Giao diện Pygame đa luồng
-│   ├── theme.py                 # Bảng màu, chủ đề bàn cờ & cache font
+├── ui/                          # Giao diện Pygame đa luồng (UI v3.0)
+│   ├── theme.py                 # Hệ thống màu phân tầng, 5 chủ đề bàn cờ & cache font
+│   ├── icons.py                 # Bộ icon vector chống răng cưa 2x
 │   ├── sound.py                 # Tổng hợp hiệu ứng âm thanh không cần file ngoài
-│   ├── widgets.py               # Nút bấm, Eval Bar, Promotion Modal, Hint Arrow
-│   └── app.py                   # ChessApp (Menu, Setup, Gameplay, Leaderboard)
+│   ├── widgets.py               # Player Bars, Smooth Eval Bar, AA Arrows, Promotion Card, Keycaps
+│   └── app.py                   # ChessApp (Hero Menu, Swatch Setup, Replay, Podium Leaderboard)
 ├── assets/images/               # 12 ảnh quân cờ PNG
 ├── tests/                       # Bộ kiểm thử tự động pytest (31 test cases)
 │   ├── test_perft.py
@@ -79,8 +80,9 @@ pytest -v
 | `Z` | Hoàn tác nước đi (Undo) |
 | `H` | Gợi ý nước đi tốt nhất (Hint Arrow) |
 | `F` | Lật góc nhìn bàn cờ Trắng / Đen |
+| `←` / `→` | Tua lùi / tiến xem lại lịch sử nước đi |
 | `P` | Xuất biên bản ván cờ ra file `.pgn` trong `exports/` |
-| `T` | Đổi chủ đề màu bàn cờ (Classic / Slate / Emerald) |
+| `T` | Đổi nhanh 5 chủ đề màu bàn cờ (Classic / Emerald / Slate / Midnight / Walnut) |
 | `M` | Bật / tắt âm thanh |
 | `R` | Chơi lại ván mới |
 | `ESC` | Hủy chọn phong cấp / Quay về Menu |

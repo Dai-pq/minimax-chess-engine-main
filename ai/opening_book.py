@@ -56,12 +56,13 @@ class OpeningBook:
 
     def __init__(self):
         self._table: dict[int, dict[str, int]] = {}
+        self._names: dict[int, str] = {}
         self._build()
 
     def _build(self):
-        for _, line in _OPENING_LINES:
+        for name, line in _OPENING_LINES:
             gs = GameState()
-            for uci in line:
+            for ply, uci in enumerate(line):
                 valid_moves = gs.get_valid_moves()
                 matched = None
                 for mv in valid_moves:
@@ -74,6 +75,13 @@ class OpeningBook:
                 bucket = self._table.setdefault(h, {})
                 bucket[uci] = bucket.get(uci, 0) + 1
                 gs.make_move(matched)
+                # Record opening name from ply >= 1 (after move 1..end)
+                if ply >= 1:
+                    self._names.setdefault(gs.zobrist_hash, name)
+
+    def get_opening_name(self, gs: GameState) -> str:
+        """Return the recognized classical opening name for the current position, or ''."""
+        return self._names.get(gs.zobrist_hash, "")
 
     def probe(self, gs: GameState, valid_moves: list):
         """Return a weighted-random legal Move from the opening book, or None."""
