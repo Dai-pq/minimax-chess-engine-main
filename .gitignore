@@ -18,3 +18,7 @@ Thumbs.db
 
 # Runtime data
 leaderboard.json
+exports/
+.github/modernize/
+.pytest_cache/
+
